@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI·표준체중 계산기 — 귤귤 도구상자</title>
+<meta name="description" content="키와 몸무게로 BMI와 표준체중 범위를 확인해요.">
+<link rel="canonical" href="https://cgmm592.github.io/gyul-tools/bmi.html">
+<meta property="og:title" content="BMI·표준체중 계산기 — 귤귤 도구상자">
+<meta property="og:description" content="키와 몸무게로 BMI와 표준체중 범위를 확인해요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍊</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7273516948518235" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">🍊 귤귤 도구상자</a>
+<nav><a href="salary.html">연봉</a><a href="loan.html">대출</a><a href="savings.html">적금</a><a href="dday.html">D-day</a><a href="bmi.html">BMI</a><a href="random.html">랜덤</a><a href="text.html">글자수</a><a href="about.html">소개</a></nav></div></header>
+<main>
+<h1>BMI·표준체중 계산기</h1><p>키와 몸무게로 BMI와 표준체중 범위를 확인해요.</p>
+<div class="card"><label>키 (cm)</label><input id="height" type="number" inputmode="decimal" value="170" min="1">
+<label>몸무게 (kg)</label><input id="weight" type="number" inputmode="decimal" value="65" min="1">
+<button onclick="calcBmi()">BMI 계산하기</button>
+<div class="result" id="bmiResult"></div>
+<p class="notice">BMI는 체형 참고 지표일 뿐 건강 상태를 확정하지 않아요. 근육량 등에 따라 다르게 해석될 수 있습니다.</p>
+<button class="sub" onclick="sharePage()">친구에게 공유하기</button></div>
+<h2>사용법</h2><p>키와 몸무게를 넣으면 체질량지수(BMI)와 정상 체중 범위를 계산해요. 한국 기준으로는 BMI 18.5 미만 저체중, 18.5~23 정상, 23~25 과체중, 25 이상 비만으로 봅니다.</p>
+<h2>자주 묻는 질문</h2><div class="faq"><details><summary>BMI 정상 범위는 얼마인가요?</summary><p>한국 기준 18.5 이상 23 미만입니다.</p></details><details><summary>표준체중은 어떻게 구하나요?</summary><p>BMI 22를 기준으로 키(m)의 제곱에 22를 곱해 계산해요.</p></details><details><summary>운동을 많이 하면 BMI가 높게 나오나요?</summary><p>근육이 많으면 체중이 늘어 BMI가 높게 나올 수 있어요. 체지방률과 함께 보는 게 좋습니다.</p></details></div>
+<h2>다른 도구도 써보세요</h2><p class="related"><a href="salary.html">연봉 실수령액 계산기</a><a href="loan.html">대출 이자 계산기</a><a href="savings.html">적금·예금 이자 계산기</a><a href="dday.html">D-day·날짜 계산기</a><a href="random.html">랜덤 추첨기</a><a href="text.html">글자수 세기</a></p>
+</main>
+<footer><div class="wrap">
+<p>🍊 귤귤 도구상자 — 무료 생활 계산기 모음 · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></p>
+<p>재미로 키우는 방치형 게임 <a href="https://gyulgyul-farm.vercel.app">귤귤 농장</a>도 놀러 오세요.</p>
+</div></footer>
+<script>
+function sharePage(){
+  var data={title:document.title,url:location.href};
+  if(navigator.share){navigator.share(data).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){alert('링크를 복사했어요!');});}
+  else{prompt('링크를 복사하세요',location.href);}
+}
+function fmt(n){return Math.round(n).toLocaleString('ko-KR');}
+</script>
+<script>
+function calcBmiData(heightCm, weightKg){
+  var m = heightCm / 100;
+  var bmi = weightKg / (m * m);
+  var label = bmi < 18.5 ? '저체중' : bmi < 23 ? '정상' : bmi < 25 ? '과체중' : '비만';
+  return {bmi:bmi, label:label, low:18.5*m*m, high:23*m*m, standard:22*m*m};
+}
+function calcBmi(){
+  var r = calcBmiData(+document.getElementById('height').value||0,
+                      +document.getElementById('weight').value||0);
+  document.getElementById('bmiResult').innerHTML =
+    'BMI <b>' + r.bmi.toFixed(1) + '</b> (' + r.label + ')' +
+    '<table><tr><td>정상 체중 범위</td><td>' + r.low.toFixed(1) + ' ~ ' + r.high.toFixed(1) + 'kg</td></tr>' +
+    '<tr><td>표준체중(BMI 22)</td><td>' + r.standard.toFixed(1) + 'kg</td></tr></table>';
+}
+if (typeof document !== 'undefined' && document.getElementById('height')) calcBmi();
+</script>
+</body>
+</html>

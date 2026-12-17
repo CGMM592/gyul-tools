@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대출 이자 계산기 — 귤귤 도구상자</title>
+<meta name="description" content="원리금균등·원금균등·만기일시 상환 방식별 월 상환액과 총이자를 비교해요.">
+<link rel="canonical" href="https://cgmm592.github.io/gyul-tools/loan.html">
+<meta property="og:title" content="대출 이자 계산기 — 귤귤 도구상자">
+<meta property="og:description" content="원리금균등·원금균등·만기일시 상환 방식별 월 상환액과 총이자를 비교해요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍊</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7273516948518235" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">🍊 귤귤 도구상자</a>
+<nav><a href="salary.html">연봉</a><a href="loan.html">대출</a><a href="savings.html">적금</a><a href="dday.html">D-day</a><a href="bmi.html">BMI</a><a href="random.html">랜덤</a><a href="text.html">글자수</a><a href="about.html">소개</a></nav></div></header>
+<main>
+<h1>대출 이자 계산기</h1><p>원리금균등·원금균등·만기일시 상환 방식별 월 상환액과 총이자를 비교해요.</p>
+<div class="card"><label>대출 금액 (원)</label><input id="principal" type="number" inputmode="numeric" value="100000000" min="0">
+<label>연 이자율 (%)</label><input id="rate" type="number" inputmode="decimal" value="4.5" step="0.01" min="0">
+<label>대출 기간 (개월)</label><input id="months" type="number" inputmode="numeric" value="360" min="1">
+<label>상환 방식</label><select id="method">
+<option value="equal">원리금균등상환</option><option value="principal">원금균등상환</option>
+<option value="bullet">만기일시상환</option></select>
+<button onclick="calcLoan()">이자 계산하기</button>
+<div class="result" id="loanResult"></div>
+<p class="notice">거치 기간, 중도상환수수료, 금리 변동은 반영하지 않은 간이 계산이에요.</p>
+<button class="sub" onclick="sharePage()">친구에게 공유하기</button></div>
+<h2>사용법</h2><p>대출 금액, 연 이자율, 기간, 상환 방식을 고르면 월 상환액과 총이자를 계산해요. 원리금균등은 매달 같은 금액을 내고, 원금균등은 처음에 많이 내지만 총이자가 적으며, 만기일시는 이자만 내다가 만기에 원금을 한 번에 갚습니다.</p>
+<h2>자주 묻는 질문</h2><div class="faq"><details><summary>원리금균등과 원금균등 중 뭐가 유리한가요?</summary><p>총이자는 원금균등이 적지만 초반 상환 부담이 커요. 현금 흐름에 맞춰 고르는 게 좋습니다.</p></details><details><summary>주택담보대출 30년이면 기간을 어떻게 넣나요?</summary><p>360개월로 넣으면 됩니다.</p></details><details><summary>금리가 바뀌면 어떻게 되나요?</summary><p>변동금리는 이 계산에 반영되지 않아요. 금리를 바꿔가며 비교해 보세요.</p></details></div>
+<h2>다른 도구도 써보세요</h2><p class="related"><a href="salary.html">연봉 실수령액 계산기</a><a href="savings.html">적금·예금 이자 계산기</a><a href="dday.html">D-day·날짜 계산기</a><a href="bmi.html">BMI·표준체중 계산기</a><a href="random.html">랜덤 추첨기</a><a href="text.html">글자수 세기</a></p>
+</main>
+<footer><div class="wrap">
+<p>🍊 귤귤 도구상자 — 무료 생활 계산기 모음 · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></p>
+<p>재미로 키우는 방치형 게임 <a href="https://gyulgyul-farm.vercel.app">귤귤 농장</a>도 놀러 오세요.</p>
+</div></footer>
+<script>
+function sharePage(){
+  var data={title:document.title,url:location.href};
+  if(navigator.share){navigator.share(data).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){alert('링크를 복사했어요!');});}
+  else{prompt('링크를 복사하세요',location.href);}
+}
+function fmt(n){return Math.round(n).toLocaleString('ko-KR');}
+</script>
+<script>
+function calcLoanData(p, annualRate, months, method){
+  var r = annualRate / 100 / 12;
+  var totalInterest = 0, first = 0, last = 0, balance = p;
+  if (method === 'equal'){
+    var pay = r === 0 ? p / months : p * r * Math.pow(1+r, months) / (Math.pow(1+r, months) - 1);
+    totalInterest = pay * months - p; first = pay; last = pay;
+  } else if (method === 'principal'){
+    var principalPay = p / months;
+    for (var i=0;i<months;i++){
+      var interest = balance * r;
+      totalInterest += interest;
+      if (i===0) first = principalPay + interest;
+      if (i===months-1) last = principalPay + interest;
+      balance -= principalPay;
+    }
+  } else {
+    var monthlyInterest = p * r;
+    totalInterest = monthlyInterest * months;
+    first = monthlyInterest; last = monthlyInterest + p;
+  }
+  return {first:first, last:last, totalInterest:totalInterest, total:p+totalInterest};
+}
+function calcLoan(){
+  var r = calcLoanData(+document.getElementById('principal').value||0,
+    +document.getElementById('rate').value||0,
+    Math.max(1,+document.getElementById('months').value||1),
+    document.getElementById('method').value);
+  document.getElementById('loanResult').innerHTML =
+    '첫 달 상환액 <b>' + fmt(r.first) + '원</b>' +
+    '<table><tr><td>마지막 달 상환액</td><td>' + fmt(r.last) + '원</td></tr>' +
+    '<tr><td>총 이자</td><td>' + fmt(r.totalInterest) + '원</td></tr>' +
+    '<tr><td>총 상환액</td><td>' + fmt(r.total) + '원</td></tr></table>';
+}
+if (typeof document !== 'undefined' && document.getElementById('principal')) calcLoan();
+</script>
+</body>
+</html>

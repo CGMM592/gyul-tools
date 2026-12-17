@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연봉 실수령액 계산기 — 귤귤 도구상자</title>
+<meta name="description" content="연봉을 넣으면 4대보험과 세금을 뺀 월 실수령액을 간이로 계산해요.">
+<link rel="canonical" href="https://cgmm592.github.io/gyul-tools/salary.html">
+<meta property="og:title" content="연봉 실수령액 계산기 — 귤귤 도구상자">
+<meta property="og:description" content="연봉을 넣으면 4대보험과 세금을 뺀 월 실수령액을 간이로 계산해요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍊</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7273516948518235" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">🍊 귤귤 도구상자</a>
+<nav><a href="salary.html">연봉</a><a href="loan.html">대출</a><a href="savings.html">적금</a><a href="dday.html">D-day</a><a href="bmi.html">BMI</a><a href="random.html">랜덤</a><a href="text.html">글자수</a><a href="about.html">소개</a></nav></div></header>
+<main>
+<h1>연봉 실수령액 계산기</h1><p>연봉을 넣으면 4대보험과 세금을 뺀 월 실수령액을 간이로 계산해요.</p>
+<div class="card"><label>연봉 (원)</label><input id="annual" type="number" inputmode="numeric" value="50000000" min="0">
+<label>비과세액 (월, 원)</label><input id="nontax" type="number" inputmode="numeric" value="200000" min="0">
+<label>부양가족 수 (본인 포함)</label><input id="family" type="number" inputmode="numeric" value="1" min="1" max="10">
+<button onclick="calcSalary()">실수령액 계산하기</button>
+<div class="result" id="salaryResult"></div>
+<p class="notice">2026년 기준 요율로 계산한 간이 결과예요. 국민연금 근로자 부담 4.75%, 건강보험 3.595%, 장기요양보험 건강보험료의 12.95%, 고용보험 0.9%를 적용했고, 소득세는 근로소득공제·인적공제·근로소득세액공제를 반영한 간이 방식입니다. 실제 급여명세서와 다를 수 있어요.</p>
+<button class="sub" onclick="sharePage()">친구에게 공유하기</button></div>
+<h2>사용법</h2><p>연봉과 월 비과세액(식대 등), 부양가족 수를 넣으면 4대보험료와 소득세를 뺀 월 실수령액을 계산해요. 연봉 협상이나 이직 제안을 받았을 때 실제 통장에 들어오는 금액을 가늠하기 좋습니다.</p><p>비과세액은 보통 식대 20만원이 대표적이에요. 부양가족이 많을수록 소득세가 줄어듭니다.</p>
+<h2>자주 묻는 질문</h2><div class="faq"><details><summary>연봉 5,000만원이면 실수령액은 얼마인가요?</summary><p>비과세 월 20만원, 부양가족 본인 1명 기준 월 약 350만원 안팎입니다. 위 계산기에서 조건을 바꿔 확인해 보세요.</p></details><details><summary>왜 회사 급여명세서와 다른가요?</summary><p>상여금 지급 방식, 비과세 항목, 연말정산, 보험료 정산 등에 따라 달라질 수 있어요. 이 계산기는 간이 방식입니다.</p></details><details><summary>부양가족 수는 어떻게 세나요?</summary><p>본인을 포함해 기본공제 대상 가족 수를 넣으면 됩니다.</p></details></div>
+<h2>다른 도구도 써보세요</h2><p class="related"><a href="loan.html">대출 이자 계산기</a><a href="savings.html">적금·예금 이자 계산기</a><a href="dday.html">D-day·날짜 계산기</a><a href="bmi.html">BMI·표준체중 계산기</a><a href="random.html">랜덤 추첨기</a><a href="text.html">글자수 세기</a></p>
+</main>
+<footer><div class="wrap">
+<p>🍊 귤귤 도구상자 — 무료 생활 계산기 모음 · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></p>
+<p>재미로 키우는 방치형 게임 <a href="https://gyulgyul-farm.vercel.app">귤귤 농장</a>도 놀러 오세요.</p>
+</div></footer>
+<script>
+function sharePage(){
+  var data={title:document.title,url:location.href};
+  if(navigator.share){navigator.share(data).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){alert('링크를 복사했어요!');});}
+  else{prompt('링크를 복사하세요',location.href);}
+}
+function fmt(n){return Math.round(n).toLocaleString('ko-KR');}
+</script>
+<script>
+function incomeTax(monthlyTaxable, family){
+  var annual = monthlyTaxable * 12;
+  var deduction;
+  if (annual <= 5000000) deduction = annual * 0.7;
+  else if (annual <= 15000000) deduction = 3500000 + (annual - 5000000) * 0.4;
+  else if (annual <= 45000000) deduction = 7500000 + (annual - 15000000) * 0.15;
+  else if (annual <= 100000000) deduction = 12000000 + (annual - 45000000) * 0.05;
+  else deduction = Math.min(20000000, 14750000 + (annual - 100000000) * 0.02);
+  var base = Math.max(0, annual - deduction - 1500000 * family);
+  var brackets = [[14000000,0.06,0],[50000000,0.15,1260000],[88000000,0.24,5760000],
+    [150000000,0.35,15440000],[300000000,0.38,19940000],[500000000,0.40,25940000],
+    [1000000000,0.42,35940000],[Infinity,0.45,65940000]];
+  var tax = 0;
+  for (var i=0;i<brackets.length;i++){
+    if (base <= brackets[i][0]){ tax = base * brackets[i][1] - brackets[i][2]; break; }
+  }
+  var credit = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.3;
+  var limit = annual <= 33000000 ? 740000 : (annual <= 70000000 ? 660000 : 500000);
+  credit = Math.min(credit, limit);
+  return Math.max(0, tax - credit) / 12;
+}
+function calcSalaryData(annual, nontax, family){
+  var monthly = annual / 12;
+  var taxable = Math.max(0, monthly - nontax);
+  var pensionBase = Math.min(Math.max(taxable, 400000), 6370000);
+  var pension = pensionBase * 0.0475;
+  var health = taxable * 0.03595;
+  var care = health * 0.1295;
+  var employ = taxable * 0.009;
+  var tax = incomeTax(taxable, family);
+  var localTax = tax * 0.1;
+  var total = pension + health + care + employ + tax + localTax;
+  return {monthly:monthly, pension:pension, health:health, care:care, employ:employ,
+          tax:tax, localTax:localTax, total:total, net:monthly-total};
+}
+function calcSalary(){
+  var r = calcSalaryData(+document.getElementById('annual').value||0,
+    +document.getElementById('nontax').value||0,
+    Math.max(1,+document.getElementById('family').value||1));
+  document.getElementById('salaryResult').innerHTML =
+    '월 실수령액 약 <b>' + fmt(r.net) + '원</b> (연 실수령 약 ' + fmt(r.net*12) + '원)' +
+    '<table><tr><td>월 급여(세전)</td><td>' + fmt(r.monthly) + '원</td></tr>' +
+    '<tr><td>국민연금</td><td>-' + fmt(r.pension) + '원</td></tr>' +
+    '<tr><td>건강보험</td><td>-' + fmt(r.health) + '원</td></tr>' +
+    '<tr><td>장기요양보험</td><td>-' + fmt(r.care) + '원</td></tr>' +
+    '<tr><td>고용보험</td><td>-' + fmt(r.employ) + '원</td></tr>' +
+    '<tr><td>소득세</td><td>-' + fmt(r.tax) + '원</td></tr>' +
+    '<tr><td>지방소득세</td><td>-' + fmt(r.localTax) + '원</td></tr></table>';
+}
+if (typeof document !== 'undefined' && document.getElementById('annual')) calcSalary();
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D-day·날짜 계산기 — 귤귤 도구상자</title>
+<meta name="description" content="D-day, 날짜 더하기·빼기, 만나이를 한 번에 계산해요.">
+<link rel="canonical" href="https://cgmm592.github.io/gyul-tools/dday.html">
+<meta property="og:title" content="D-day·날짜 계산기 — 귤귤 도구상자">
+<meta property="og:description" content="D-day, 날짜 더하기·빼기, 만나이를 한 번에 계산해요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍊</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7273516948518235" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">🍊 귤귤 도구상자</a>
+<nav><a href="salary.html">연봉</a><a href="loan.html">대출</a><a href="savings.html">적금</a><a href="dday.html">D-day</a><a href="bmi.html">BMI</a><a href="random.html">랜덤</a><a href="text.html">글자수</a><a href="about.html">소개</a></nav></div></header>
+<main>
+<h1>D-day·날짜 계산기</h1><p>D-day, 날짜 더하기·빼기, 만나이를 한 번에 계산해요.</p>
+<div class="card"><label>목표 날짜</label><input id="target" type="date">
+<button onclick="calcDday()">D-day 계산하기</button>
+<div class="result" id="ddayResult"></div>
+<label>기준 날짜에서 며칠 더하기/빼기</label><input id="base" type="date">
+<label>일수 (빼려면 음수)</label><input id="days" type="number" inputmode="numeric" value="100">
+<button onclick="calcAddDays()">날짜 계산하기</button>
+<div class="result" id="addResult"></div>
+<label>생년월일 (만나이)</label><input id="birth" type="date">
+<button onclick="calcAge()">만나이 계산하기</button>
+<div class="result" id="ageResult"></div>
+<button class="sub" onclick="sharePage()">친구에게 공유하기</button></div>
+<h2>사용법</h2><p>시험일, 기념일, 전역일 같은 목표 날짜를 넣으면 며칠 남았는지 D-day로 보여줘요. 기준 날짜에 100일을 더해 기념일을 찾거나, 생년월일로 만나이를 계산할 수도 있습니다.</p>
+<h2>자주 묻는 질문</h2><div class="faq"><details><summary>D-day는 당일을 포함하나요?</summary><p>목표 날짜가 오늘이면 D-Day로 표시하고, 내일이면 D-1입니다.</p></details><details><summary>100일 기념일은 어떻게 계산하나요?</summary><p>사귄 날을 기준 날짜에 넣고 일수에 99를 넣으면 100일째 되는 날을 볼 수 있어요.</p></details><details><summary>만나이는 어떻게 계산되나요?</summary><p>생일이 지났으면 연도 차이, 아직이면 1을 뺀 나이입니다.</p></details></div>
+<h2>다른 도구도 써보세요</h2><p class="related"><a href="salary.html">연봉 실수령액 계산기</a><a href="loan.html">대출 이자 계산기</a><a href="savings.html">적금·예금 이자 계산기</a><a href="bmi.html">BMI·표준체중 계산기</a><a href="random.html">랜덤 추첨기</a><a href="text.html">글자수 세기</a></p>
+</main>
+<footer><div class="wrap">
+<p>🍊 귤귤 도구상자 — 무료 생활 계산기 모음 · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></p>
+<p>재미로 키우는 방치형 게임 <a href="https://gyulgyul-farm.vercel.app">귤귤 농장</a>도 놀러 오세요.</p>
+</div></footer>
+<script>
+function sharePage(){
+  var data={title:document.title,url:location.href};
+  if(navigator.share){navigator.share(data).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){alert('링크를 복사했어요!');});}
+  else{prompt('링크를 복사하세요',location.href);}
+}
+function fmt(n){return Math.round(n).toLocaleString('ko-KR');}
+</script>
+<script>
+function parseDate(v){ var p=v.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+function ddayDiff(target, today){
+  var t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return Math.round((target - t) / 86400000);
+}
+function addDays(base, days){
+  var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
+  return d;
+}
+function ageOn(birth, today){
+  var age = today.getFullYear() - birth.getFullYear();
+  var m = today.getMonth() - birth.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+  return age;
+}
+function dateText(d){
+  var week = ['일','월','화','수','목','금','토'][d.getDay()];
+  return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일 (' + week + ')';
+}
+function calcDday(){
+  var v = document.getElementById('target').value; if(!v) return;
+  var diff = ddayDiff(parseDate(v), new Date());
+  var label = diff > 0 ? 'D-' + diff : (diff === 0 ? 'D-Day (오늘!)' : 'D+' + (-diff));
+  document.getElementById('ddayResult').innerHTML =
+    '<b>' + label + '</b> · ' + dateText(parseDate(v)) +
+    (diff > 0 ? '까지 ' + diff + '일 남았어요.' : diff < 0 ? '부터 ' + (-diff) + '일 지났어요.' : '은 오늘입니다.');
+}
+function calcAddDays(){
+  var v = document.getElementById('base').value; if(!v) return;
+  var days = +document.getElementById('days').value || 0;
+  document.getElementById('addResult').innerHTML =
+    dateText(parseDate(v)) + '에서 ' + days + '일 ' + (days>=0?'뒤':'전') +
+    '는 <b>' + dateText(addDays(parseDate(v), days)) + '</b>입니다.';
+}
+function calcAge(){
+  var v = document.getElementById('birth').value; if(!v) return;
+  document.getElementById('ageResult').innerHTML =
+    '오늘 기준 만나이는 <b>' + ageOn(parseDate(v), new Date()) + '세</b>입니다.';
+}
+if (typeof document !== 'undefined' && document.getElementById('target')){
+  var today = new Date();
+  var iso = today.toISOString().slice(0,10);
+  document.getElementById('base').value = iso;
+}
+</script>
+</body>
+</html>

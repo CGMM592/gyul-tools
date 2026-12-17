@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>랜덤 추첨기 — 귤귤 도구상자</title>
+<meta name="description" content="이름 목록 추첨과 로또 번호 생성을 재미로 해보세요.">
+<link rel="canonical" href="https://cgmm592.github.io/gyul-tools/random.html">
+<meta property="og:title" content="랜덤 추첨기 — 귤귤 도구상자">
+<meta property="og:description" content="이름 목록 추첨과 로또 번호 생성을 재미로 해보세요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍊</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7273516948518235" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">🍊 귤귤 도구상자</a>
+<nav><a href="salary.html">연봉</a><a href="loan.html">대출</a><a href="savings.html">적금</a><a href="dday.html">D-day</a><a href="bmi.html">BMI</a><a href="random.html">랜덤</a><a href="text.html">글자수</a><a href="about.html">소개</a></nav></div></header>
+<main>
+<h1>랜덤 추첨기</h1><p>이름 목록 추첨과 로또 번호 생성을 재미로 해보세요.</p>
+<div class="card"><label>추첨할 이름 목록 (한 줄에 하나씩)</label>
+<textarea id="names" rows="6">귤귤
+농부
+햇살
+바람</textarea>
+<label>뽑을 인원</label><input id="pickCount" type="number" inputmode="numeric" value="1" min="1">
+<button onclick="pickNames()">추첨하기</button>
+<div class="result" id="pickResult"></div>
+<h2>로또 번호 생성</h2>
+<p>1~45 중 6개 번호를 무작위로 뽑아요.</p>
+<button onclick="lotto()">로또 번호 뽑기</button>
+<div class="result" id="lottoResult"></div>
+<p class="notice">재미용 도구예요. 추첨과 번호 생성은 무작위이며 당첨을 보장하지 않습니다.</p>
+<button class="sub" onclick="sharePage()">친구에게 공유하기</button></div>
+<h2>사용법</h2><p>이름을 한 줄에 하나씩 넣고 뽑을 인원을 정하면 무작위로 추첨해요. 회식 자리 뽑기, 발표 순서 정하기, 경품 추첨에 쓰기 좋습니다. 로또 번호도 재미로 뽑아볼 수 있어요.</p>
+<h2>자주 묻는 질문</h2><div class="faq"><details><summary>중복 없이 뽑히나요?</summary><p>네, 같은 이름이 두 번 뽑히지 않아요. 목록에 같은 이름을 두 번 넣으면 그만큼 확률이 올라갑니다.</p></details><details><summary>로또 번호가 당첨을 보장하나요?</summary><p>아니요. 완전 무작위 생성이라 재미로만 봐주세요.</p></details><details><summary>추첨 결과를 공유할 수 있나요?</summary><p>아래 공유 버튼으로 이 페이지 링크를 보낼 수 있어요.</p></details></div>
+<h2>다른 도구도 써보세요</h2><p class="related"><a href="salary.html">연봉 실수령액 계산기</a><a href="loan.html">대출 이자 계산기</a><a href="savings.html">적금·예금 이자 계산기</a><a href="dday.html">D-day·날짜 계산기</a><a href="bmi.html">BMI·표준체중 계산기</a><a href="text.html">글자수 세기</a></p>
+</main>
+<footer><div class="wrap">
+<p>🍊 귤귤 도구상자 — 무료 생활 계산기 모음 · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></p>
+<p>재미로 키우는 방치형 게임 <a href="https://gyulgyul-farm.vercel.app">귤귤 농장</a>도 놀러 오세요.</p>
+</div></footer>
+<script>
+function sharePage(){
+  var data={title:document.title,url:location.href};
+  if(navigator.share){navigator.share(data).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){alert('링크를 복사했어요!');});}
+  else{prompt('링크를 복사하세요',location.href);}
+}
+function fmt(n){return Math.round(n).toLocaleString('ko-KR');}
+</script>
+<script>
+function pickFrom(list, count){
+  var arr = list.slice();
+  for (var i=arr.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var t = arr[i]; arr[i]=arr[j]; arr[j]=t;
+  }
+  return arr.slice(0, Math.min(count, arr.length));
+}
+function lottoNumbers(){
+  var nums = [];
+  while (nums.length < 6){
+    var n = 1 + Math.floor(Math.random()*45);
+    if (nums.indexOf(n) === -1) nums.push(n);
+  }
+  return nums.sort(function(a,b){return a-b;});
+}
+function pickNames(){
+  var list = document.getElementById('names').value.split('\n')
+    .map(function(s){return s.trim();}).filter(Boolean);
+  if (!list.length){ alert('이름을 입력해 주세요.'); return; }
+  var count = Math.max(1, +document.getElementById('pickCount').value||1);
+  var picked = pickFrom(list, count);
+  document.getElementById('pickResult').innerHTML =
+    '🎉 당첨: <b>' + picked.map(function(s){
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    }).join(', ') + '</b>';
+}
+function lotto(){
+  document.getElementById('lottoResult').innerHTML =
+    '🎱 <b>' + lottoNumbers().join(' · ') + '</b>';
+}
+</script>
+</body>
+</html>
