@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴직금 계산기 — 귤귤 도구상자</title>
+<meta name="description" content="입사일·퇴사일과 최근 3개월 임금으로 예상 퇴직금을 간이로 계산해요.">
+<link rel="canonical" href="https://cgmm592.github.io/gyul-tools/severance.html">
+<meta property="og:title" content="퇴직금 계산기 — 귤귤 도구상자">
+<meta property="og:description" content="입사일·퇴사일과 최근 3개월 임금으로 예상 퇴직금을 간이로 계산해요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍊</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7273516948518235" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">🍊 귤귤 도구상자</a>
+<nav><a href="salary.html">연봉</a><a href="severance.html">퇴직금</a><a href="loan.html">대출</a><a href="savings.html">적금</a><a href="dday.html">D-day</a><a href="bmi.html">BMI</a><a href="random.html">랜덤</a><a href="text.html">글자수</a><a href="about.html">소개</a></nav></div></header>
+<main>
+<h1>퇴직금 계산기</h1><p>입사일·퇴사일과 최근 3개월 임금으로 예상 퇴직금을 간이로 계산해요.</p>
+<div class="card"><label>입사일</label><input id="startDate" type="date" value="2023-01-01">
+<label>퇴사일 (마지막 근무일 다음 날)</label><input id="endDate" type="date" value="2026-01-01">
+<label>퇴직 전 3개월 임금 총액 (원, 세전)</label><input id="wage3" type="number" inputmode="numeric" value="9000000" min="0">
+<label>최근 1년 상여금 총액 (원, 없으면 0)</label><input id="bonus" type="number" inputmode="numeric" value="0" min="0">
+<label>연차수당 총액 (원, 없으면 0)</label><input id="leavePay" type="number" inputmode="numeric" value="0" min="0">
+<button onclick="calcSeverance()">퇴직금 계산하기</button>
+<div class="result" id="severanceResult"></div>
+<p class="notice">간이 계산이에요. 1일 평균임금은 퇴직 전 3개월 임금에 상여금·연차수당의 3/12를 더해 그 기간 일수로 나눈 값이고, 퇴직금은 평균임금 × 30일 × (재직일수 ÷ 365)로 구합니다. 재직기간이 1년 미만이거나 4주 평균 주 15시간 미만 근무하면 퇴직금이 없을 수 있어요. 실제 금액은 회사의 임금 산정 방식과 퇴직소득세에 따라 달라집니다.</p>
+<button class="sub" onclick="sharePage()">친구에게 공유하기</button></div>
+<h2>사용법</h2><p>입사일과 퇴사일(마지막으로 출근한 날의 다음 날), 퇴직 직전 3개월 동안 받은 임금 총액을 넣으세요. 월급이 일정하면 월급 × 3을 넣으면 됩니다. 상여금과 연차수당은 최근 1년치를 넣으면 평균임금에 3/12만큼 반영돼요.</p><p>이직을 고민할 때, 퇴사 시점을 정할 때 받을 금액을 가늠하기 좋습니다. 재직기간이 길수록, 최근 임금이 높을수록 퇴직금이 커져요.</p>
+<h2>자주 묻는 질문</h2><div class="faq"><details><summary>퇴직금은 언제부터 받을 수 있나요?</summary><p>계속근로기간이 1년 이상이고 4주 평균 주 15시간 이상 근무한 근로자가 대상이에요. 아르바이트·계약직도 조건을満た하면 받을 수 있습니다.</p></details><details><summary>퇴직금은 언제 지급되나요?</summary><p>원칙적으로 퇴직 후 14일 이내에 지급해야 해요. 특별한 사정이 있으면 당사자 합의로 기일을 연장할 수 있습니다.</p></details><details><summary>세금은 얼마나 빠지나요?</summary><p>퇴직소득세가 따로 부과되고 근속연수 공제가 적용돼요. 이 계산기는 세전 금액만 보여줍니다.</p></details></div>
+<h2>다른 도구도 써보세요</h2><p class="related"><a href="salary.html">연봉 실수령액 계산기</a><a href="loan.html">대출 이자 계산기</a><a href="savings.html">적금·예금 이자 계산기</a><a href="dday.html">D-day·날짜 계산기</a><a href="bmi.html">BMI·표준체중 계산기</a><a href="text.html">글자수 세기</a></p>
+</main>
+<footer><div class="wrap">
+<p>🍊 귤귤 도구상자 — 무료 생활 계산기 모음 · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></p>
+<p>재미로 키우는 방치형 게임 <a href="https://gyulgyul-farm.vercel.app">귤귤 농장</a>도 놀러 오세요.</p>
+</div></footer>
+<script>
+function sharePage(){
+  var data={title:document.title,url:location.href};
+  if(navigator.share){navigator.share(data).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){alert('링크를 복사했어요!');});}
+  else{prompt('링크를 복사하세요',location.href);}
+}
+function fmt(n){return Math.round(n).toLocaleString('ko-KR');}
+</script>
+<script>
+function calcSeveranceData(startStr, endStr, wage3, bonus, leavePay){
+  var start = new Date(startStr + 'T00:00:00');
+  var end = new Date(endStr + 'T00:00:00');
+  var serviceDays = Math.round((end - start) / 86400000);
+  var threeMonthsAgo = new Date(end);
+  threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+  var periodDays = Math.round((end - threeMonthsAgo) / 86400000);
+  var avgBase = wage3 + bonus * 3 / 12 + leavePay * 3 / 12;
+  var dailyAvg = periodDays > 0 ? avgBase / periodDays : 0;
+  var severance = dailyAvg * 30 * (serviceDays / 365);
+  return {serviceDays:serviceDays, periodDays:periodDays, dailyAvg:dailyAvg, severance:severance};
+}
+function calcSeverance(){
+  var r = calcSeveranceData(document.getElementById('startDate').value,
+    document.getElementById('endDate').value,
+    +document.getElementById('wage3').value||0,
+    +document.getElementById('bonus').value||0,
+    +document.getElementById('leavePay').value||0);
+  var years = Math.floor(r.serviceDays / 365);
+  var warn = r.serviceDays < 365 ? '<br>재직기간이 1년 미만이라 퇴직금 대상이 아닐 수 있어요.' : '';
+  document.getElementById('severanceResult').innerHTML =
+    '예상 퇴직금 약 <b>' + fmt(r.severance) + '원</b> (세전)' + warn +
+    '<table><tr><td>재직일수</td><td>' + fmt(r.serviceDays) + '일 (약 ' + years + '년)</td></tr>' +
+    '<tr><td>평균임금 산정기간</td><td>' + fmt(r.periodDays) + '일</td></tr>' +
+    '<tr><td>1일 평균임금</td><td>' + fmt(r.dailyAvg) + '원</td></tr></table>';
+}
+if (typeof document !== 'undefined' && document.getElementById('startDate')) calcSeverance();
+</script>
+</body>
+</html>
